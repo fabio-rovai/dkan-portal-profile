@@ -1,0 +1,43 @@
+{
+ "data.medicaid.gov": {
+  "datasets": 549,
+  "id": "http://dkan/data.json",
+  "triples": 13925,
+  "missing_required": {},
+  "bureau_values": 549,
+  "bureau_malformed": 0,
+  "bureau_not_in_register": 0,
+  "phantom_dcat_terms": {
+   "http://www.w3.org/ns/dcat#references": 354
+  }
+ },
+ "data.healthcare.gov": {
+  "datasets": 337,
+  "id": "http://dkan/data.json",
+  "triples": 8477,
+  "missing_required": {
+   "publisher": 1
+  },
+  "bureau_values": 337,
+  "bureau_malformed": 0,
+  "bureau_not_in_register": 0,
+  "phantom_dcat_terms": {
+   "http://www.w3.org/ns/dcat#_update": 7,
+   "http://www.w3.org/ns/dcat#references": 9
+  }
+ },
+ "data.sba.gov": {
+  "datasets": 25,
+  "id": "http://dkan/data.json",
+  "triples": 1617,
+  "missing_required": {
+   "bureauCode": 25
+  },
+  "bureau_values": 0,
+  "bureau_malformed": 0,
+  "bureau_not_in_register": 0,
+  "phantom_dcat_terms": {
+   "http://www.w3.org/ns/dcat#references": 5
+  }
+ }
+}

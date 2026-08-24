@@ -1,0 +1,47 @@
+{
+ "method": "HTTP GET /api/1/metastore/schemas, accepted only when the response parsed as a JSON object containing a 'dataset' or 'catalog' key",
+ "detects": "DKAN 2.x only. DKAN 1.x on Drupal 7 exposes different endpoints and is NOT detected by this probe.",
+ "frame_1_registrable_gov_domains": {
+  "source": "CISA dotgov-data current-full.csv",
+  "probed": 16535,
+  "dkan": 0
+ },
+ "frame_2_open_data_subdomains": {
+  "prefixes": [
+   "data",
+   "opendata",
+   "catalog",
+   "open",
+   "datacatalog"
+  ],
+  "candidates": 82675,
+  "dns_resolving": 3600,
+  "probed": 3600,
+  "dkan": 3
+ },
+ "total_hostnames_probed": 20135,
+ "known_answer_case": {
+  "host": "data.medicaid.gov",
+  "expected": true,
+  "observed": true,
+  "note": "Frame 1 alone returns zero because CISA lists registrable domains only, never subdomains. The known-answer case caught that and forced frame 2."
+ },
+ "portals": [
+  {
+   "host": "data.healthcare.gov",
+   "organization": "Department of Health and Human Services",
+   "suborganization": "Centers for Medicare and Medicaid Services"
+  },
+  {
+   "host": "data.medicaid.gov",
+   "organization": "Department of Health and Human Services",
+   "suborganization": "Centers for Medicare and Medicaid Services"
+  },
+  {
+   "host": "data.sba.gov",
+   "organization": "Small Business Administration",
+   "suborganization": ""
+  }
+ ],
+ "out_of_frame": "Portals on non-.gov domains, and any DKAN 1.x deployment, are outside this census."
+}

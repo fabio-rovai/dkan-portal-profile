@@ -1,0 +1,37 @@
+@prefix dkan: <https://gov.tesseract.academy/def/catalog/dkan#> .
+@prefix odco: <https://gov.tesseract.academy/def/catalog#> .
+@prefix reg:  <https://gov.tesseract.academy/def/catalog/scheme#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://gov.tesseract.academy/def/catalog/dkan> a owl:Ontology ;
+  dcterms:title "DKAN portal profile"@en ;
+  dcterms:description """A platform profile over the Open Data Catalog Ontology. It names the defect
+classes that arise from DKAN's shipped defaults rather than from any publisher's editorial choices,
+so that a finding can be attributed to the platform and fixed once upstream instead of 
+being reported to each operator separately."""@en ;
+  owl:imports <https://gov.tesseract.academy/def/catalog> ;
+  owl:versionInfo "0.1.0" .
+
+dkan:DkanCatalog a owl:Class ; rdfs:subClassOf odco:Catalog ;
+  rdfs:label "DKAN catalogue"@en ;
+  rdfs:comment "A catalogue served by DKAN 2.x, detected by a JSON response at /api/1/metastore/schemas carrying a dataset or catalog key."@en .
+
+dkan:PlatformDefaultDefect a owl:Class ; rdfs:subClassOf odco:DefectClass ;
+  rdfs:label "Platform default defect"@en ;
+  rdfs:comment "A defect whose cause is a value shipped in the platform's own default template, so every deployment that does not override it inherits the defect. Distinguishing these from publisher errors decides who can fix them."@en .
+
+dkan:D10-internal-catalog-identity a dkan:PlatformDefaultDefect ;
+  skos:prefLabel "Catalogue identity is the shipped internal hostname"@en ;
+  skos:definition "The catalogue publishes http://dkan/data.json as its own @id. The value is hard coded at line 3 of schema/collections/catalog.json in GetDKAN/dkan, so it is a platform default rather than a publisher error."@en ;
+  skos:broader reg:D10-catalog-identity-internal .
+
+dkan:D8-vocab-coerced-term a dkan:PlatformDefaultDefect ;
+  skos:prefLabel "Unmapped key coerced into the DCAT namespace"@en ;
+  skos:definition "The federal JSON-LD context sets @vocab to the W3C DCAT namespace, so any key the context does not map is minted as a DCAT IRI. Keys that DCAT does not define become phantom terms in someone else's namespace."@en ;
+  skos:broader reg:D8-phantom-term .
+
+dkan:servesCatalog a owl:ObjectProperty ; rdfs:label "serves catalogue"@en ;
+  rdfs:domain dkan:DkanCatalog ; rdfs:range odco:Publisher .
